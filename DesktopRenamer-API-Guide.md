@@ -26,8 +26,8 @@ All communication happens via `DistributedNotificationCenter`.
 
 Request the details of the currently active space.
 
-  * **Post Notification:** `com.gitmichaelqiu.DesktopRenamer.SpaceAPI.RequestCurrentSpace`
-  * **Listen For:** `com.gitmichaelqiu.DesktopRenamer.SpaceAPI.ResponseCurrentSpace`
+  * **Post Notification:** `com.gitmichaelqiu.DesktopRenamer.GetActiveSpace`
+  * **Listen For:** `com.gitmichaelqiu.DesktopRenamer.ReturnActiveSpace`
   * **Response UserInfo Payload:**
     ```json
     {
@@ -41,8 +41,8 @@ Request the details of the currently active space.
 
 Request a list of all configured spaces.
 
-  * **Post Notification:** `com.gitmichaelqiu.DesktopRenamer.SpaceAPI.RequestAllSpaces`
-  * **Listen For:** `com.gitmichaelqiu.DesktopRenamer.SpaceAPI.ResponseAllSpaces`
+  * **Post Notification:** `com.gitmichaelqiu.DesktopRenamer.GetSpaceList`
+  * **Listen For:** `com.gitmichaelqiu.DesktopRenamer.ReturnSpaceList`
   * **Response UserInfo Payload:**
     ```json
     {
@@ -80,7 +80,7 @@ class SpaceObserver {
         center.addObserver(
             self,
             selector: #selector(receiveSpaceInfo(_:)),
-            name: NSNotification.Name("com.gitmichaelqiu.DesktopRenamer.SpaceAPI.ResponseCurrentSpace"),
+            name: NSNotification.Name("com.gitmichaelqiu.DesktopRenamer.GetActiveSpace"),
             object: nil,
             suspensionBehavior: .deliverImmediately
         )
@@ -94,7 +94,7 @@ class SpaceObserver {
 
     func requestUpdate() {
         center.postNotificationName(
-            NSNotification.Name("com.gitmichaelqiu.DesktopRenamer.SpaceAPI.RequestCurrentSpace"),
+            NSNotification.Name("com.gitmichaelqiu.DesktopRenamer.GetActiveSpace"),
             object: nil,
             userInfo: nil,
             deliverImmediately: true
@@ -116,8 +116,8 @@ Useful for scripting or integration with tools like Alfred/Raycast extensions.
 import Foundation
 from AppKit import NSObject, NSApplication, NSApp
 
-REQUEST_NOTE = "com.gitmichaelqiu.DesktopRenamer.SpaceAPI.RequestCurrentSpace"
-RESPONSE_NOTE = "com.gitmichaelqiu.DesktopRenamer.SpaceAPI.ResponseCurrentSpace"
+REQUEST_NOTE = "com.gitmichaelqiu.DesktopRenamer.GetActiveSpace"
+RESPONSE_NOTE = "com.gitmichaelqiu.DesktopRenamer.ReturnActiveSpace"
 
 class Handler(NSObject):
     def callback_(self, notification):
@@ -156,8 +156,8 @@ NSApp.run()
 Perfect for displaying the space name in your own custom menu bar or HUD.
 
 ```lua
-local apiRequest = "com.gitmichaelqiu.DesktopRenamer.SpaceAPI.RequestCurrentSpace"
-local apiResponse = "com.gitmichaelqiu.DesktopRenamer.SpaceAPI.ResponseCurrentSpace"
+local apiRequest = "com.gitmichaelqiu.DesktopRenamer.GetActiveSpace"
+local apiResponse = "com.gitmichaelqiu.DesktopRenamer.ReturnActiveSpace"
 
 -- 1. Setup Listener
 local watcher = hs.distributednotifications.new(function(name, object, userInfo)
