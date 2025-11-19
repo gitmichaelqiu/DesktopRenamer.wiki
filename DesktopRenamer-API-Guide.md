@@ -12,12 +12,11 @@ All communication happens via `DistributedNotificationCenter`.
 
 | Constant | Value |
 | :--- | :--- |
-| **API Prefix** | `com.gitmichaelqiu.DesktopRenamer.SpaceAPI` |
-| **Request Current** | `...SpaceAPI.RequestCurrentSpace` |
-| **Response Current** | `...SpaceAPI.ResponseCurrentSpace` |
-| **Request All** | `...SpaceAPI.RequestAllSpaces` |
-| **Response All** | `...SpaceAPI.ResponseAllSpaces` |
-| **State Change** | `...SpaceAPI.APIToggleState` |
+| **API Prefix** | `com.gitmichaelqiu.DesktopRenamer` |
+| **Request Current** | `.GetActiveSpace` |
+| **Response Current** | `.ReturnActiveSpace` |
+| **Request All** | `.GetSpaceList` |
+| **Response All** | `.ReturnSpaceList` |
 
 -----
 
