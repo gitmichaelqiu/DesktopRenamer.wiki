@@ -1,5 +1,3 @@
-# DesktopRenamer AppleScript Guide
-
 DesktopRenamer supports AppleScript, allowing you to automate space management, renaming, and window positioning.
 
 ## Commands
